@@ -34,7 +34,8 @@ deployment:
       github_actions: build.yml
 
     # Hosted compute reading what Actions built: the dist entry — the
-    # Actions artifact of that name — unpacks at dist/. It checks out
+    # Actions artifact of that name — unpacks under .pipemesh-artifacts/,
+    # and $DIST is its path (DESIGN-V155 §3.3). It checks out
     # nothing: the artifact is its only input, so a dist it already
     # verified reuses that run.
     verify:
@@ -44,9 +45,9 @@ deployment:
         DIST: build/dist
       checkout: false
       script: |
-        echo "built version $(cat dist/version.txt) at $(cat dist/revision.txt)"
-        test "$(cat dist/revision.txt)" = "$CI_COMMIT_SHA"
-        test -x dist/deploy.sh || chmod +x dist/deploy.sh
+        echo "built version $(cat "$DIST/version.txt") at $(cat "$DIST/revision.txt") in $DIST"
+        test "$(cat "$DIST/revision.txt")" = "$CI_COMMIT_SHA"
+        test -x "$DIST/deploy.sh" || chmod +x "$DIST/deploy.sh"
         echo "artifact from GitHub Actions verified"
 
     # Pipemesh's registry from GitHub Actions (DESIGN-V142): image.yml
