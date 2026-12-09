@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   image:
-    # arm64, like Pipemesh's hosted runners that run in this image.
+    # arm64: run_image asks for an arm64 runner (pipemesh.yaml).
     runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v4
