@@ -62,9 +62,12 @@ deployment:
         app_image: oci
       github_actions: image.yml
 
+    # image.yml builds on arm64 and the instance's default runner is amd64,
+    # so run_image asks for an arm64 one.
     run_image:
       job_type: task
       stage: build
+      runner: linux-arm64-small
       consumes:
         JOB_IMAGE: image/app_image
       image: !env JOB_IMAGE
