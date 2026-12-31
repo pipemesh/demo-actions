@@ -98,6 +98,16 @@ deployment:
       reports:
         deploy-summary:
           title: Deploy summary
+      # Runs on Pipemesh's hosted compute once the Actions run succeeded.
+      # Until it passes the deploy is validating: deploy_prod waits, and
+      # so do newer revisions. If it fails, the revision goes no further.
+      validations:
+        smoke:
+          consumes:
+            DIST: build/dist
+          checkout:
+            - app
+          script: sh app/smoke.sh staging "$DIST/version.txt"
 
     deploy_prod:
       job_type: deploy
